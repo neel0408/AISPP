@@ -1,0 +1,148 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0.98 0.003 240;
+    --foreground: 0.15 0.02 260;
+    --card: 1 0 0;
+    --card-foreground: 0.15 0.02 260;
+    --popover: 1 0 0;
+    --popover-foreground: 0.15 0.02 260;
+    --primary: 0.45 0.18 265;
+    --primary-foreground: 0.98 0.005 240;
+    --secondary: 0.94 0.02 240;
+    --secondary-foreground: 0.3 0.08 265;
+    --muted: 0.95 0.01 240;
+    --muted-foreground: 0.5 0.04 260;
+    --accent: 0.55 0.2 185;
+    --accent-foreground: 0.98 0.005 185;
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0.01 25;
+    --border: 0.88 0.02 240;
+    --input: 0.88 0.02 240;
+    --ring: 0.45 0.18 265;
+    --radius: 0.75rem;
+    --chart-1: 0.55 0.2 185;
+    --chart-2: 0.45 0.18 265;
+    --chart-3: 0.65 0.18 145;
+    --chart-4: 0.7 0.18 55;
+    --chart-5: 0.55 0.22 25;
+    --sidebar: 0.15 0.04 265;
+    --sidebar-foreground: 0.9 0.02 240;
+    --sidebar-primary: 0.55 0.2 185;
+    --sidebar-primary-foreground: 0.98 0.005 185;
+    --sidebar-accent: 0.25 0.05 265;
+    --sidebar-accent-foreground: 0.9 0.02 240;
+    --sidebar-border: 0.3 0.04 265;
+    --sidebar-ring: 0.55 0.2 185;
+
+    /* Performance colors */
+    --excellent: 0.6 0.18 145;
+    --good: 0.5 0.18 225;
+    --average: 0.7 0.18 55;
+    --poor: 0.55 0.22 25;
+
+    /* Hero gradient */
+    --hero-from: 0.22 0.08 265;
+    --hero-via: 0.3 0.14 280;
+    --hero-to: 0.35 0.16 205;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .hero-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--hero-from)) 0%,
+      oklch(var(--hero-via)) 50%,
+      oklch(var(--hero-to)) 100%
+    );
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-lg;
+  }
+
+  .text-excellent {
+    color: oklch(var(--excellent));
+  }
+  .text-good {
+    color: oklch(var(--good));
+  }
+  .text-average {
+    color: oklch(var(--average));
+  }
+  .text-poor {
+    color: oklch(var(--poor));
+  }
+
+  .bg-excellent {
+    background-color: oklch(var(--excellent) / 0.1);
+  }
+  .bg-good {
+    background-color: oklch(var(--good) / 0.1);
+  }
+  .bg-average {
+    background-color: oklch(var(--average) / 0.1);
+  }
+  .bg-poor {
+    background-color: oklch(var(--poor) / 0.1);
+  }
+
+  .border-excellent {
+    border-color: oklch(var(--excellent) / 0.4);
+  }
+  .border-good {
+    border-color: oklch(var(--good) / 0.4);
+  }
+  .border-average {
+    border-color: oklch(var(--average) / 0.4);
+  }
+  .border-poor {
+    border-color: oklch(var(--poor) / 0.4);
+  }
+
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      oklch(0.5 0.22 265),
+      oklch(0.55 0.2 185)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
